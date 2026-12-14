@@ -1,0 +1,60 @@
+.results {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: var(--thin);
+  border-radius: 50%;
+}
+
+.W {
+  background: var(--ink);
+}
+
+.D {
+  background: linear-gradient(to top, var(--ink) 50%, #fff 50%);
+}
+
+.L {
+  background: #fff;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tag {
+  padding: 1px 8px;
+  border: var(--thin);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bad {
+  background: var(--blue);
+  color: #fff;
+}
+
+.okay {
+  background: #fff;
+}
+
+.great {
+  background: var(--red);
+  color: #fff;
+}

@@ -9,11 +9,9 @@ const base = process.env.VITE_BASE_URL ?? '/';
 export default defineConfig({
   plugins: [react()],
   base,
+  // Badges stay separate files, so the page itself stays small.
+  build: { assetsInlineLimit: 0 },
   test: {
     environment: 'node',
-    coverage: {
-      provider: 'v8',
-      include: ['src/utils/**'],
-    },
   },
 });

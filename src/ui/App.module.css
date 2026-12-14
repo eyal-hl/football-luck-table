@@ -1,0 +1,13 @@
+.page {
+  transition: opacity 0.15s 0.2s;
+}
+
+.page[data-loading] {
+  opacity: 0.4;
+}
+
+.wait {
+  min-height: 70vh;
+  padding: 34px 20px;
+  font-size: 22px;
+}
