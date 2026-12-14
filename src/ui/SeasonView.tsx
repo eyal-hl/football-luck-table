@@ -170,11 +170,11 @@ function RunChart({ run, others, window }: { run: LuckStep[]; others: LuckStep[]
           <clipPath id="below">
             <rect y={middle} width={width} height={height} />
           </clipPath>
+          <path d={area} fill="var(--blue)" clipPath="url(#above)" />
+          <path d={area} fill="var(--red)" clipPath="url(#below)" />
           {others.map((o, i) => (
             <path key={i} d={line(o)} className={styles.other} />
           ))}
-          <path d={area} fill="var(--blue)" clipPath="url(#above)" />
-          <path d={area} fill="var(--red)" clipPath="url(#below)" />
           <path d={`M0 ${middle}H${width}`} stroke="var(--ink)" strokeWidth={2} />
           <path d={line(run)} className={styles.line} />
           {months.map((m, i) =>

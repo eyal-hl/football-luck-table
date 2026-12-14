@@ -11,7 +11,6 @@ interface CrestProps {
 export function Crest({ team, size, named = false }: CrestProps) {
   const url = crestOf(team);
   const name = named ? teamName(team) : undefined;
-  const box = { width: size, height: size, flex: 'none' };
   if (!url)
     return (
       <span
@@ -19,12 +18,12 @@ export function Crest({ team, size, named = false }: CrestProps) {
         aria-label={name}
         aria-hidden={name ? undefined : true}
         title={name}
-        style={{ ...box, display: 'grid', placeItems: 'center', fontSize: size * 0.42, fontWeight: 700, lineHeight: 1 }}
+        style={{ width: size, height: size, flex: 'none', display: 'grid', placeItems: 'center', fontSize: size * 0.42, fontWeight: 700, lineHeight: 1 }}
       >
         {teamCode(team)}
       </span>
     );
-  return <img src={url} alt={name ?? ''} title={name} width={size} height={size} style={{ ...box, objectFit: 'contain' }} />;
+  return <img src={url} alt={name ?? ''} title={name} width={size} height={size} style={{ flex: 'none', objectFit: 'contain' }} />;
 }
 
 /** The same inside a drawing: a badge on a white disc around the origin. */

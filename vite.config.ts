@@ -1,9 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-// Set base to your GitHub repo name, e.g. '/football-luck-table/'
-// This is read from the VITE_BASE_URL env var at build time,
-// falling back to '/' for local dev.
+// The folder the site is served from: GitHub Pages sets /football-luck-table/, locally it is the root.
 const base = process.env.VITE_BASE_URL ?? '/';
 
 export default defineConfig({

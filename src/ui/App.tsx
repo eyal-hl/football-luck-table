@@ -13,11 +13,12 @@ export function App() {
     <>
       <Header place={place} go={go} />
       <div className={styles.page} data-loading={isLoading || undefined}>
-        <LoadError key={`${place.league} ${place.season} ${place.view}`}>
-          <Suspense fallback={<p className={styles.wait}>Loading the matches…</p>}>
+        {/* Suspense stays in place between pages, so the old page is kept until the new one is ready. */}
+        <Suspense fallback={<p className={styles.wait}>Loading the matches…</p>}>
+          <LoadError key={`${place.league} ${place.season} ${place.view}`}>
             {place.view === 'history' ? <HistoryView place={place} go={go} /> : <SeasonPage place={place} go={go} />}
-          </Suspense>
-        </LoadError>
+          </LoadError>
+        </Suspense>
       </div>
       <About />
     </>

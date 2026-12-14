@@ -3,7 +3,7 @@ import { DEFAULT_WINDOW } from '../luck/luck.ts';
 import { LEAST_SEASONS, leagueHistory } from '../luck/seasons.ts';
 import type { SeasonLuck } from '../luck/seasons.ts';
 import { luckWord, sideOf } from '../luck/words.ts';
-import { leagues, loadLeague, teamName } from '../site/data.ts';
+import { loadLeague, teamName } from '../site/data.ts';
 import { plural, seasonName } from '../site/format.ts';
 import type { Place } from '../site/place.ts';
 import type { Go } from '../site/usePlace.ts';
@@ -27,7 +27,6 @@ export function HistoryView({ place, go }: { place: Place; go: Go }) {
   // Never zoomed in so far that an average season looks like a big one.
   const max = Math.max((1.2 * window) / DEFAULT_WINDOW, ...picked.seasons.map((s) => Math.abs(s.luck ?? 0)));
   const maxAverage = Math.max(...regulars.map((t) => Math.abs(t.average)));
-  const league = leagues.find((l) => l.id === place.league)!.name;
 
   return (
     <>
@@ -38,7 +37,7 @@ export function HistoryView({ place, go }: { place: Place; go: Go }) {
       >
         <p>
           They were unlucky in {count('unlucky')} and about average in {count('even')}. Tap a season to see its games. A gap
-          means they weren't in the {league}.
+          means they weren't in the league.
         </p>
         <TeamPicker teams={teams.map((t) => t.team)} value={picked.team} onChange={(team) => go({ team })} />
       </Panel>

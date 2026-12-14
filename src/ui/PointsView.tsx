@@ -40,7 +40,7 @@ export function PointsView({ place, go, season }: ViewProps) {
     <>
       <Panel
         tone="red"
-        title={hardWay ? `${teamName(hardWay.team)} are doing it the hard way` : 'Nobody did it the hard way'}
+        title={hardWay ? `${teamName(hardWay.team)} did it the hard way` : 'Nobody did it the hard way'}
         picture={<Scatter rows={rows} average={average} onPick={open} />}
       >
         <p>
