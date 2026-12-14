@@ -9,7 +9,6 @@ const FOLDER = new URL('../data/crests/', import.meta.url);
 const SPORTSDB = 'https://www.thesportsdb.com/api/v1/json/123';
 
 interface ApiTeam {
-  idTeam: string;
   strTeam: string;
   strSport: string;
   strGender: string;
@@ -21,13 +20,19 @@ async function badgeUrl(name: string, aliases: Partial<Record<string, string[]>>
   const footballDataId = aliases['football-data']?.[0];
   if (footballDataId) return `https://crests.football-data.org/${footballDataId}.png`;
 
+  const ask = async (query: string) => {
+    const body = await download(`${SPORTSDB}/${query}`, { gap: 3000, cache: true });
+    return (JSON.parse(body) as { teams: ApiTeam[] | null }).teams ?? [];
+  };
   const sportsDbId = aliases.thesportsdb?.[0];
+  if (sportsDbId) {
+    const badge = (await ask(`lookupteam.php?id=${sportsDbId}`))[0]?.strBadge;
+    if (badge) return `${badge}/small`;
+  }
   for (const query of [name, ...(aliases.openfootball ?? []), ...(aliases.rsssf ?? [])]) {
-    const body = await download(`${SPORTSDB}/searchteams.php?t=${encodeURIComponent(query)}`, { gap: 3000, cache: true });
-    const found = ((JSON.parse(body) as { teams: ApiTeam[] | null }).teams ?? []).filter(
+    const team = (await ask(`searchteams.php?t=${encodeURIComponent(query)}`)).find(
       (t) => t.strSport === 'Soccer' && t.strGender !== 'Female' && t.strBadge,
     );
-    const team = found.find((t) => t.idTeam === sportsDbId) ?? found[0];
     if (team) {
       console.log(`  ${name}: using the badge of "${team.strTeam}"`);
       return `${team.strBadge}/small`;

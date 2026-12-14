@@ -4,6 +4,9 @@ import { DEFAULT_WINDOW, WINDOWS } from '../luck/luck.ts';
 export const VIEWS = [
   { id: 'table', name: 'Luck table' },
   { id: 'next', name: 'Next games' },
+  { id: 'points', name: 'Luck vs points' },
+  { id: 'season', name: 'Over the season' },
+  { id: 'history', name: 'Team history' },
 ] as const;
 
 export type View = (typeof VIEWS)[number]['id'];

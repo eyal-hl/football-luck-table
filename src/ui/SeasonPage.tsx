@@ -5,6 +5,8 @@ import type { Place } from '../site/place.ts';
 import type { Go } from '../site/usePlace.ts';
 import { LuckView } from './LuckView.tsx';
 import { NextView } from './NextView.tsx';
+import { PointsView } from './PointsView.tsx';
+import { SeasonView } from './SeasonView.tsx';
 
 export interface ViewProps {
   place: Place;
@@ -19,6 +21,10 @@ export function SeasonPage({ place, go }: { place: Place; go: Go }) {
   switch (place.view) {
     case 'next':
       return <NextView {...props} />;
+    case 'points':
+      return <PointsView {...props} />;
+    case 'season':
+      return <SeasonView {...props} />;
     default:
       return <LuckView {...props} />;
   }

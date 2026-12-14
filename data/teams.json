@@ -38,7 +38,7 @@
   "celta-vigo": {"name": "Celta Vigo", "code": "CEL", "aliases": {"openfootball": ["RC Celta", "RC Celta de Vigo"], "football-data": ["558"]}},
   "cesena": {"name": "Cesena", "code": "CES", "aliases": {"openfootball": ["AC Cesena"]}},
   "chelsea": {"name": "Chelsea", "code": "CHE", "aliases": {"openfootball": ["Chelsea FC"], "football-data": ["61"]}},
-  "chievo": {"name": "Chievo Verona", "code": "CHV", "aliases": {"openfootball": ["Chievo Verona"]}},
+  "chievo": {"name": "Chievo Verona", "code": "CHV", "aliases": {"openfootball": ["Chievo Verona"], "thesportsdb": ["134780"]}},
   "clermont": {"name": "Clermont", "code": "CLF", "aliases": {"openfootball": ["Clermont Foot 63"]}},
   "como": {"name": "Como", "code": "COM", "aliases": {"openfootball": ["Como 1907"], "football-data": ["7397"]}},
   "cordoba": {"name": "Córdoba", "code": "COR", "aliases": {"openfootball": ["Córdoba CF"]}},

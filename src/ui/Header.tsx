@@ -21,16 +21,19 @@ export function Header({ place, go }: { place: Place; go: Go }) {
           ))}
         </select>
       </label>
-      <label className={styles.pick}>
-        <span className="visually-hidden">Season</span>
-        <select value={place.season} onChange={(e) => go({ season: Number(e.target.value) })}>
-          {seasonsOf(place.league).map((s) => (
-            <option key={s} value={s}>
-              {seasonName(s)}
-            </option>
-          ))}
-        </select>
-      </label>
+      {/* Team history shows every season at once. */}
+      {place.view !== 'history' && (
+        <label className={styles.pick}>
+          <span className="visually-hidden">Season</span>
+          <select value={place.season} onChange={(e) => go({ season: Number(e.target.value) })}>
+            {seasonsOf(place.league).map((s) => (
+              <option key={s} value={s}>
+                {seasonName(s)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <nav className={styles.nav} aria-label="Pages">
         {VIEWS.map((v) => (
           <a

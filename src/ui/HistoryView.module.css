@@ -1,0 +1,90 @@
+.seasons {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(2px, 0.8vw, 10px);
+  padding: 44px 16px 10px;
+}
+
+.seasons::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(44px + (100% - 44px - 10px - 30px) / 2 - 1px);
+  height: 2px;
+  background: var(--ink);
+}
+
+.up,
+.down {
+  position: absolute;
+  left: 16px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.up {
+  top: 10px;
+}
+
+.down {
+  bottom: 44px;
+}
+
+.season {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.track {
+  position: relative;
+  grid-row: 1;
+}
+
+.track i {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.season:hover .track i {
+  outline: 3px solid var(--ink);
+}
+
+.label {
+  grid-row: 2;
+  align-self: end;
+  text-align: center;
+  font-size: 15px;
+}
+
+button.season:hover .label {
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .label {
+    justify-self: center;
+    font-size: 14px;
+    writing-mode: vertical-rl;
+  }
+
+  .season {
+    grid-template-rows: minmax(0, 1fr) 44px;
+  }
+
+  .seasons::before {
+    top: calc(44px + (100% - 44px - 10px - 44px) / 2 - 1px);
+  }
+
+  .down {
+    bottom: 58px;
+  }
+}

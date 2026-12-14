@@ -23,6 +23,10 @@
   cursor: pointer;
 }
 
+.badge circle {
+  stroke-width: 2;
+}
+
 .badge:hover circle {
   stroke-width: 5;
 }

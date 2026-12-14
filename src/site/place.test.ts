@@ -18,7 +18,7 @@ describe('place', () => {
     expect(readPlace('?gwStart=3&form=7&last=99&view=scatter', catalogue)).toMatchObject({ view: 'table', window: 5, last: undefined });
   });
   it('reads back what it writes', () => {
-    const place = { league: 'ligat-haal', season: 2024, view: 'next' as const, team: 'ashdod', window: 10, last: 5 };
+    const place = { league: 'ligat-haal', season: 2024, view: 'points' as const, team: 'ashdod', window: 10, last: 5 };
     expect(readPlace(placeSearch(place), catalogue)).toEqual(place);
   });
 });

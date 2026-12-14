@@ -3,8 +3,7 @@ import { luckTable } from '../luck/luck.ts';
 import type { LuckRow } from '../luck/luck.ts';
 import { formKind, luckWord } from '../luck/words.ts';
 import { rowId, teamName } from '../site/data.ts';
-import { plural, seasonName } from '../site/format.ts';
-import type { Place } from '../site/place.ts';
+import { periodName, plural } from '../site/format.ts';
 import { Beam } from './Beam.tsx';
 import { Body, Section, Settings } from './Body.tsx';
 import { GameCards } from './GameCard.tsx';
@@ -14,9 +13,6 @@ import { ResultsKey } from './Shape.tsx';
 import { LuckBar, TeamRow, TeamRows } from './TeamRow.tsx';
 import { TooEarly } from './TooEarly.tsx';
 import styles from './LuckView.module.css';
-
-const periodName = ({ season, last }: Place) =>
-  last ? `Over each team's last ${last} games of ${seasonName(season)}` : `In ${seasonName(season)}`;
 
 export function LuckView({ place, go, season }: ViewProps) {
   const { window, last, team } = place;
@@ -59,7 +55,7 @@ export function LuckView({ place, go, season }: ViewProps) {
                 key={r.team}
                 team={r.team}
                 rank={r.rank}
-                middle={<LuckBar luck={r.luck} max={max} />}
+                middle={<LuckBar luck={r.luck} max={max} window={window} />}
                 word={luckWord(r.luck, window)}
                 isOpen={team === r.team}
                 onClick={() => go({ team: team === r.team ? undefined : r.team })}

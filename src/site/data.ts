@@ -22,6 +22,7 @@ export const seasonsOf = (league: string): number[] =>
 export const leagues = (leagueList as League[]).filter((l) => seasonsOf(l.id).length > 0);
 
 export const teamName = (id: string): string => teams[id]?.name ?? id;
+export const teamCode = (id: string): string => teams[id]?.code ?? id.slice(0, 3).toUpperCase();
 export const crestOf = (id: string): string | undefined => crests[`../../data/crests/${id}.webp`];
 
 /** The id of a team's row on the page, to scroll to it. */

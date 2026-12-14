@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
 import type { LuckRow } from '../luck/luck.ts';
-import { crestOf, teamName } from '../site/data.ts';
+import { teamName } from '../site/data.ts';
 import styles from './Beam.module.css';
+import { CrestDisc } from './Crest.tsx';
 import { useSize } from './useSize.ts';
 
 const TILT = 9;
@@ -49,15 +50,7 @@ export function Beam({ rows, max, onPick }: { rows: LuckRow[]; max: number; onPi
               {placeBadges(rows, max, 0, half * 0.95, radius).map(({ team, x, y }) => (
                 <g key={team} transform={`translate(${x} ${y})`} className={styles.badge} onClick={() => onPick(team)}>
                   <title>{teamName(team)}</title>
-                  <circle r={radius} fill="#fff" stroke="var(--ink)" strokeWidth={2} />
-                  <image
-                    className={styles.level}
-                    href={crestOf(team)}
-                    x={-radius * 0.68}
-                    y={-radius * 0.68}
-                    width={radius * 1.36}
-                    height={radius * 1.36}
-                  />
+                  <CrestDisc team={team} radius={radius} className={styles.level} />
                 </g>
               ))}
             </g>

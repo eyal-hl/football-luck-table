@@ -95,6 +95,14 @@
     grid-template-columns: 3fr 2fr;
   }
 
+  .pick:last-of-type {
+    border-right: 0;
+  }
+
+  .pick:only-of-type {
+    grid-column: 1 / -1;
+  }
+
   .brand {
     grid-column: 1 / -1;
     border-right: 0;

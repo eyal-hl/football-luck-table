@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import { sideOf } from '../luck/words.ts';
 import { rowId, teamName } from '../site/data.ts';
+import { SIDE_COLOUR } from './colours.ts';
 import { Crest } from './Crest.tsx';
 import styles from './TeamRow.module.css';
 
@@ -30,12 +32,12 @@ export function TeamRow({ team, rank, middle, word, isOpen, onClick, children }:
   );
 }
 
-/** How far from average, lucky to the left in blue and unlucky to the right in red. */
-export function LuckBar({ luck, max }: { luck: number; max: number }) {
+/** How far from average: lucky to the left in blue, unlucky to the right in red, about average in grey. */
+export function LuckBar({ luck, max, window }: { luck: number; max: number; window: number }) {
   const width = `${(Math.abs(luck) / max) * 50}%`;
   return (
     <span className={styles.axis}>
-      <i style={luck > 0 ? { width, right: '50%', background: 'var(--blue)' } : { width, left: '50%', background: 'var(--red)' }} />
+      <i style={{ width, [luck > 0 ? 'right' : 'left']: '50%', background: SIDE_COLOUR[sideOf(luck, window)] }} />
     </span>
   );
 }
