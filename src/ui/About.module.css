@@ -1,17 +1,16 @@
 .about {
-  display: grid;
-  gap: 12px;
   padding: 36px 20px 50px;
   border-top: var(--thick);
   background: #fff;
 }
 
-.about > * {
-  width: 100%;
+.text {
+  display: grid;
+  gap: 12px;
   max-width: 1140px;
   margin: 0 auto;
 }
 
-.about p {
-  padding-right: max(0px, 100% - 70ch);
+.text p {
+  max-width: 70ch;
 }
