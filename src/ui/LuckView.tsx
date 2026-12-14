@@ -70,35 +70,31 @@ export function LuckView({ place, go, season }: ViewProps) {
   );
 }
 
-/** A team's kindest and toughest games, with the rest a tap away. */
+/** How many games to show before the rest are asked for. */
+const LATEST = 6;
+
+/** A team's games, newest first: the latest few, with the rest a tap away. */
 function TeamGames({ row, window }: { row: LuckRow; window: number }) {
   const [all, setAll] = useState(false);
-  const rated = row.meetings.filter((m) => m.opponentPoints !== null);
-  const count = (kind: string) => rated.filter((m) => formKind(m.opponentPoints!, window) === kind).length;
-  const byForm = rated.toSorted((a, b) => a.opponentPoints! - b.opponentPoints!);
+  const count = (kind: string) =>
+    row.meetings.filter((m) => m.opponentPoints !== null && formKind(m.opponentPoints, window) === kind).length;
+  const games = row.meetings.toReversed();
+  const isShort = all || games.length <= LATEST;
 
   return (
     <>
       <p className={styles.tell}>
-        Out of {plural(rated.length, 'opponent')}, <b>{count('bad')} came in bad form</b> and{' '}
+        Out of {plural(row.rated, 'opponent')}, <b>{count('bad')} came in bad form</b> and{' '}
         <b>{count('great')} in great form</b>.
       </p>
-      {all || rated.length <= 6 ? (
-        <GameCards meetings={row.meetings} window={window} />
-      ) : (
-        <>
-          <div className={styles.group}>
-            <h3>Luckiest games</h3>
-            <GameCards meetings={byForm.slice(0, 3)} window={window} />
-          </div>
-          <div className={styles.group}>
-            <h3>Unluckiest games</h3>
-            <GameCards meetings={byForm.slice(-3).reverse()} window={window} />
-          </div>
-          <button className={styles.all} onClick={() => setAll(true)}>
-            Show all {row.meetings.length} games
-          </button>
-        </>
+      <div className={styles.group}>
+        <h3>{all ? 'All games' : 'Latest games'}</h3>
+        <GameCards meetings={isShort ? games : games.slice(0, LATEST)} window={window} />
+      </div>
+      {!isShort && (
+        <button className={styles.all} onClick={() => setAll(true)}>
+          Show all {games.length} games
+        </button>
       )}
       <ResultsKey />
     </>
