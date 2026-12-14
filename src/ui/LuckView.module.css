@@ -1,0 +1,21 @@
+.tell {
+  font-size: 20px;
+}
+
+.group {
+  display: grid;
+  gap: 8px;
+}
+
+.all {
+  justify-self: start;
+  padding: 8px 18px;
+  border: var(--thin);
+  background: var(--yellow);
+  font-weight: 700;
+}
+
+.all:hover {
+  background: var(--ink);
+  color: #fff;
+}

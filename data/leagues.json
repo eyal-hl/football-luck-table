@@ -1,0 +1,66 @@
+[
+  {
+    "id": "premier-league",
+    "name": "Premier League",
+    "country": "England",
+    "teams": [{ "from": 2014, "count": 20 }],
+    "sources": [
+      { "from": 2014, "source": "openfootball", "code": "en.1" },
+      { "from": 2024, "source": "football-data", "code": "PL" }
+    ]
+  },
+  {
+    "id": "la-liga",
+    "name": "La Liga",
+    "country": "Spain",
+    "teams": [{ "from": 2014, "count": 20 }],
+    "sources": [
+      { "from": 2014, "source": "openfootball", "code": "es.1" },
+      { "from": 2024, "source": "football-data", "code": "PD" }
+    ]
+  },
+  {
+    "id": "serie-a",
+    "name": "Serie A",
+    "country": "Italy",
+    "teams": [{ "from": 2014, "count": 20 }],
+    "sources": [
+      { "from": 2014, "source": "openfootball", "code": "it.1" },
+      { "from": 2024, "source": "football-data", "code": "SA" }
+    ]
+  },
+  {
+    "id": "bundesliga",
+    "name": "Bundesliga",
+    "country": "Germany",
+    "teams": [{ "from": 2014, "count": 18 }],
+    "sources": [
+      { "from": 2014, "source": "openfootball", "code": "de.1" },
+      { "from": 2024, "source": "football-data", "code": "BL1" }
+    ]
+  },
+  {
+    "id": "ligue-1",
+    "name": "Ligue 1",
+    "country": "France",
+    "teams": [
+      { "from": 2014, "count": 20 },
+      { "from": 2023, "count": 18 }
+    ],
+    "sources": [
+      { "from": 2014, "source": "openfootball", "code": "fr.1" },
+      { "from": 2024, "source": "football-data", "code": "FL1" }
+    ]
+  },
+  {
+    "id": "ligat-haal",
+    "name": "Ligat Ha'al",
+    "country": "Israel",
+    "teams": [{ "from": 2014, "count": 14 }],
+    "playoffMatches": 58,
+    "sources": [
+      { "from": 2014, "source": "rsssf", "code": "isra" },
+      { "from": 2025, "source": "thesportsdb", "code": "4644" }
+    ]
+  }
+]

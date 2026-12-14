@@ -1,0 +1,130 @@
+.lanes {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  height: 100%;
+}
+
+.lane {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  padding: 24px 28px;
+}
+
+.lane + .lane {
+  border-top: var(--thick);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.who b {
+  font-weight: 900;
+}
+
+.run {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 104px));
+  gap: clamp(6px, 1.4vw, 18px);
+}
+
+/* Shapes are the same everywhere: circle for bad form, square for okay, triangle for great. */
+.big {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+
+.big::before,
+.mark {
+  background: var(--grey);
+}
+
+.big::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.big > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58%;
+  aspect-ratio: 1;
+  border: var(--thin);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.big img {
+  width: 70%;
+  height: 70%;
+}
+
+.mark {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.bad::before,
+.mark.bad {
+  background: var(--blue);
+  border-radius: 50%;
+}
+
+.okay::before,
+.mark.okay {
+  background: #fff;
+  border: var(--thin);
+}
+
+.great::before,
+.mark.great {
+  background: var(--red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.big.great > span {
+  top: 16%;
+  width: 46%;
+}
+
+.strip {
+  display: flex;
+  gap: clamp(10px, 2vw, 22px);
+}
+
+.small {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.key,
+.key span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+
+.key span {
+  gap: 7px;
+}
+
+.go {
+  margin-top: 16px;
+  padding: 8px 18px;
+  border: var(--thin);
+  background: #fff;
+  font-weight: 700;
+}

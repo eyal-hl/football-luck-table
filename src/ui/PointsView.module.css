@@ -1,0 +1,70 @@
+.scatter {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scatter svg {
+  display: block;
+}
+
+.team {
+  cursor: pointer;
+}
+
+.team circle {
+  stroke-width: 2;
+}
+
+.team:hover circle {
+  stroke-width: 5;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  border-top: var(--thin);
+  border-left: var(--thin);
+}
+
+.group {
+  padding: 18px;
+  border-right: var(--thin);
+  border-bottom: var(--thin);
+  background: #fff;
+}
+
+.group:last-child {
+  grid-column: 1 / -1;
+}
+
+.group:last-child ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.group ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+}
+
+.group button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}

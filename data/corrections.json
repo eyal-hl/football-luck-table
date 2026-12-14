@@ -1,0 +1,39 @@
+[
+  {
+    "league": "ligue-1",
+    "season": 2016,
+    "round": 33,
+    "home": "bastia",
+    "away": "lyon",
+    "set": {
+      "winner": "away"
+    },
+    "why": "Abandoned at half-time, 0-0, after crowd trouble. The league gave Lyon the win (RSSSF: awarded 0-0 win to Lyon)."
+  },
+  {
+    "league": "ligat-haal",
+    "season": 2025,
+    "round": 7,
+    "home": "hapoel-tel-aviv",
+    "away": "maccabi-tel-aviv",
+    "set": {
+      "score": [
+        0,
+        3
+      ]
+    },
+    "why": "Called off before kick-off. The source has no score; RSSSF's final table only adds up with 0-3."
+  },
+  {
+    "league": "ligat-haal",
+    "season": 2025,
+    "round": 32,
+    "home": "hapoel-haifa",
+    "away": "ironi-kiryat-shmona",
+    "set": {
+      "home": "ironi-kiryat-shmona",
+      "away": "hapoel-haifa"
+    },
+    "why": "The source has the sides swapped: Kiryat Shmona won 2-0 (Sport1 match report, RSSSF final table)."
+  }
+]

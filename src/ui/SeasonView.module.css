@@ -1,0 +1,59 @@
+.chart {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.chart:focus-visible {
+  outline-offset: -6px;
+}
+
+.chart svg {
+  display: block;
+}
+
+.other {
+  fill: none;
+  stroke: var(--grey);
+  stroke-width: 1.5;
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.side {
+  font-size: 20px;
+  font-weight: 900;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+}
+
+.tip {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 8px 12px;
+  border: var(--thin);
+  background: #fff;
+  pointer-events: none;
+}
+
+.tip[hidden] {
+  display: none;
+}
+
+.spells {
+  display: grid;
+  gap: 26px;
+}
+
+.spell {
+  display: grid;
+  gap: 10px;
+}
