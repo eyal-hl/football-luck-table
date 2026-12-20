@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { leagues, seasonsOf } from './data.ts';
-import { placeSearch, readPlace } from './place.ts';
+import { move, placeSearch, readPlace } from './place.ts';
 import type { Place } from './place.ts';
 
 const catalogue = leagues.map((l) => ({ league: l.id, seasons: seasonsOf(l.id) }));
@@ -18,7 +18,7 @@ export function usePlace() {
   }, []);
 
   const go = useCallback((change: Partial<Place>) => {
-    const next = readPlace(placeSearch({ ...current(), ...change }), catalogue);
+    const next = readPlace(placeSearch(move(current(), change)), catalogue);
     const isNewPage = 'league' in change || 'season' in change || 'view' in change;
     window.history[isNewPage ? 'pushState' : 'replaceState'](null, '', placeSearch(next));
     startTransition(() => setPlace(next));

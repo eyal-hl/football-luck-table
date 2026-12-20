@@ -37,7 +37,7 @@ Everything the site shows comes from `data/`:
 
 | File | What it holds |
 | --- | --- |
-| `leagues.json` | The leagues, how many teams they have and where their results come from |
+| `leagues.json` | The leagues, how many teams they have, well-known groups such as the Big six, and where their results come from |
 | `teams.json` | Every team once, with a fixed id and what each source calls it |
 | `matches/<league>/<season>.json` | One season, one match per line. `2026` means 2026-27 |
 | `corrections.json` | Known mistakes in the sources, with the reason for each fix |

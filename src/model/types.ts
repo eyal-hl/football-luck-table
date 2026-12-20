@@ -52,6 +52,8 @@ export interface League {
   teams: { from: number; count: number }[];
   /** Matches played after everyone has met everyone home and away, if the league has playoffs. */
   playoffMatches?: number;
+  /** Well-known groups of teams, offered as a ready-made mini league. */
+  groups?: { name: string; teams: string[] }[];
   /** Where results come from, from which season on (newest rule wins). */
   sources: { from: number; source: string; code: string }[];
 }

@@ -4,6 +4,12 @@
     "name": "Premier League",
     "country": "England",
     "teams": [{ "from": 2014, "count": 20 }],
+    "groups": [
+      {
+        "name": "Big six",
+        "teams": ["arsenal", "chelsea", "liverpool", "manchester-city", "manchester-united", "tottenham"]
+      }
+    ],
     "sources": [
       { "from": 2014, "source": "openfootball", "code": "en.1" },
       { "from": 2024, "source": "football-data", "code": "PL" }

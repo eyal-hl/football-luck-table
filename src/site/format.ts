@@ -13,3 +13,6 @@ export const fullDayName = (date: string) => fullDay.format(new Date(date));
 export const monthName = (date: Date) => month.format(date);
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** "from gameweek 3 to 8", or "in gameweek 3". */
+export const gameweeksName = (from: number, to: number) => (from === to ? `in gameweek ${from}` : `from gameweek ${from} to ${to}`);

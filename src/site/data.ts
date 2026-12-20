@@ -21,6 +21,8 @@ export const seasonsOf = (league: string): number[] =>
 
 export const leagues = (leagueList as League[]).filter((l) => seasonsOf(l.id).length > 0);
 
+export const groupsOf = (league: string) => leagues.find((l) => l.id === league)?.groups ?? [];
+
 export const teamName = (id: string): string => teams[id]?.name ?? id;
 export const teamCode = (id: string): string => teams[id]?.code ?? id.slice(0, 3).toUpperCase();
 export const crestOf = (id: string): string | undefined => crests[`../../data/crests/${id}.webp`];

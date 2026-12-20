@@ -13,7 +13,7 @@ export function Header({ place, go }: { place: Place; go: Go }) {
       </a>
       <label className={styles.pick}>
         <span className="visually-hidden">League</span>
-        <select value={place.league} onChange={(e) => go({ league: e.target.value, team: undefined })}>
+        <select value={place.league} onChange={(e) => go({ league: e.target.value })}>
           {leagues.map((l) => (
             <option key={l.id} value={l.id}>
               {l.name}

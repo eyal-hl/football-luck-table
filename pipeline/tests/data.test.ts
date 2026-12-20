@@ -13,6 +13,11 @@ describe.each(readLeagues())('$name', (league) => {
   });
 });
 
+it('only groups teams we know', () => {
+  const grouped = readLeagues().flatMap((l) => l.groups ?? []).flatMap((g) => g.teams);
+  expect(grouped.filter((id) => !teams[id])).toEqual([]);
+});
+
 it('gives each alias to one team only', () => {
   const all = Object.values(teams).flatMap((t) => Object.entries(t.aliases).flatMap(([s, names]) => names!.map((n) => `${s}:${n}`)));
   expect(all).toHaveLength(new Set(all).size);
