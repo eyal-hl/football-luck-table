@@ -48,7 +48,8 @@ export interface LuckTable {
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const isRated = (m: Meeting): m is Meeting & { opponentPoints: number } => m.opponentPoints !== null;
 
-function meet(calendar: Calendar, game: TeamMatch, window: number, asOf = game.match.date): Meeting {
+/** Adds the opponent's form to a game: as it was on the day, or as of another date. */
+export function meet(calendar: Calendar, game: TeamMatch, window: number, asOf = game.match.date): Meeting {
   const opponentForm = formBefore(calendar, game.opponent, asOf, window, Math.min(LEAST_GAMES, window));
   return { ...game, opponentForm, opponentPoints: opponentForm && opponentForm.perGame * window };
 }

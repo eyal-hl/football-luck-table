@@ -1,0 +1,21 @@
+.skyline {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.skyline svg {
+  display: block;
+}
+
+.team {
+  cursor: pointer;
+}
+
+.team circle {
+  stroke-width: 2;
+}
+
+.team:hover circle {
+  stroke-width: 5;
+}

@@ -7,6 +7,8 @@ export const VIEWS = [
   { id: 'points', name: 'Luck vs points' },
   { id: 'season', name: 'Over the season' },
   { id: 'history', name: 'Team history' },
+  { id: 'form', name: 'Form table' },
+  { id: 'mini', name: 'Mini league' },
 ] as const;
 
 export type View = (typeof VIEWS)[number]['id'];
@@ -23,6 +25,11 @@ export interface Place {
   window: number;
   /** Only each team's last this many games; undefined is the whole season. */
   last?: number;
+  /** First and last gameweek of the form table and mini league. Left out, the page picks. */
+  from?: number;
+  to?: number;
+  /** The teams in the mini league. Left out, the page picks; empty means all were taken out. */
+  teams?: string[];
 }
 
 /** What there is to choose from: league ids with their seasons, newest first. */
@@ -35,6 +42,7 @@ export function readPlace(search: string, catalogue: Catalogue): Place {
   const season = Number(params.get('season'));
   const window = Number(params.get('form'));
   const last = Number(params.get('last'));
+  const gameweek = (name: string) => (/^[1-9]\d?$/.test(params.get(name) ?? '') ? Number(params.get(name)) : undefined);
   return {
     league,
     season: seasons.includes(season) ? season : seasons[0],
@@ -42,14 +50,32 @@ export function readPlace(search: string, catalogue: Catalogue): Place {
     team: params.get('team') ?? undefined,
     window: WINDOWS.find((w) => w === window) ?? DEFAULT_WINDOW,
     last: LASTS.find((l) => l === last),
+    from: gameweek('from'),
+    to: gameweek('to'),
+    teams: params.get('teams')?.split(',').filter(Boolean),
   };
 }
 
-export function placeSearch({ league, season, view, team, window, last }: Place): string {
+export function placeSearch({ league, season, view, team, window, last, from, to, teams }: Place): string {
   const params = new URLSearchParams({ league, season: String(season) });
   if (view !== 'table') params.set('view', view);
   if (team) params.set('team', team);
   if (window !== DEFAULT_WINDOW) params.set('form', String(window));
   if (last) params.set('last', String(last));
+  if (from) params.set('from', String(from));
+  if (to) params.set('to', String(to));
+  if (teams) params.set('teams', teams.join(','));
   return `?${params}`;
+}
+
+/** Teams belong to a league and gameweeks to a season, so changing those starts them afresh. */
+export function move(place: Place, change: Partial<Place>): Place {
+  const isOtherLeague = change.league !== undefined && change.league !== place.league;
+  const isOtherSeason = change.season !== undefined && change.season !== place.season;
+  return {
+    ...place,
+    ...(isOtherLeague && { team: undefined, teams: undefined }),
+    ...((isOtherLeague || isOtherSeason) && { from: undefined, to: undefined }),
+    ...change,
+  };
 }

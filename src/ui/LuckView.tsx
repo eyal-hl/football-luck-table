@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { luckTable } from '../luck/luck.ts';
 import type { LuckRow } from '../luck/luck.ts';
 import { formKind, luckWord } from '../luck/words.ts';
-import { rowId, teamName } from '../site/data.ts';
+import { teamName } from '../site/data.ts';
 import { periodName, plural } from '../site/format.ts';
 import { Beam } from './Beam.tsx';
 import { Body, Section, Settings } from './Body.tsx';
@@ -10,6 +10,7 @@ import { GameCards } from './GameCard.tsx';
 import { Panel } from './Panel.tsx';
 import type { ViewProps } from './SeasonPage.tsx';
 import { ResultsKey } from './Shape.tsx';
+import { showTeam } from './showTeam.ts';
 import { LuckBar, TeamRow, TeamRows } from './TeamRow.tsx';
 import { TooEarly } from './TooEarly.tsx';
 import styles from './LuckView.module.css';
@@ -22,17 +23,13 @@ export function LuckView({ place, go, season }: ViewProps) {
   const luckiest = rows[0];
   const unluckiest = rows[rows.length - 1];
   const max = Math.max(...rows.map((r) => Math.abs(r.luck)));
-  const show = (id: string) => {
-    go({ team: id });
-    requestAnimationFrame(() => document.getElementById(rowId(id))?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
-  };
 
   return (
     <>
       <Panel
         tone="blue"
         title={`Luck leans towards ${teamName(luckiest.team)}`}
-        picture={<Beam key={`${place.league} ${place.season}`} rows={rows} max={max} onPick={show} />}
+        picture={<Beam key={`${place.league} ${place.season}`} rows={rows} max={max} onPick={(id) => showTeam(go, id)} />}
       >
         <p>
           A team is lucky when it keeps meeting opponents in bad form. {periodName(place)} that was{' '}

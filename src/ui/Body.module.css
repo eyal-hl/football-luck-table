@@ -35,3 +35,20 @@
   background: #fff;
   font-weight: 700;
 }
+
+.settings button {
+  min-height: 40px;
+  padding: 2px 14px;
+  border: var(--thin);
+  background: none;
+  font-weight: 500;
+}
+
+.settings button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.section > ol + p {
+  margin-top: 14px;
+}

@@ -1,0 +1,61 @@
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.quick button,
+.teams button {
+  border: var(--thin);
+  background: #fff;
+  font-weight: 700;
+}
+
+.quick button {
+  min-height: 42px;
+  padding: 4px 16px;
+}
+
+.quick button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.quick button:not(:disabled):hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 6px;
+}
+
+.teams button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 70px;
+  padding: 6px 2px;
+  border-color: var(--grey);
+  font-size: 14px;
+}
+
+.teams button:hover {
+  border-color: var(--ink);
+}
+
+.quick button[aria-pressed='true'],
+.teams button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* A picked team also stands out without colour. */
+.teams button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
