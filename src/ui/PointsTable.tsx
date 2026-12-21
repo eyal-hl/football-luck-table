@@ -1,5 +1,6 @@
-import type { TableRow } from '../luck/table.ts';
-import { plural } from '../site/format.ts';
+import { ORDERS } from '../luck/table.ts';
+import type { Order, TableRow } from '../luck/table.ts';
+import { averageName, plural } from '../site/format.ts';
 import type { Place } from '../site/place.ts';
 import type { Go } from '../site/usePlace.ts';
 import body from './Body.module.css';
@@ -27,7 +28,7 @@ export function PointsTable({ rows, place, go }: { rows: TableRow[]; place: Plac
               </span>
             </span>
           }
-          word={plural(r.points, 'point')}
+          word={place.order === 'average' ? (r.meetings.length ? `${averageName(r.average)} a game` : 'No games') : plural(r.points, 'point')}
           isOpen={place.team === r.team}
           onClick={() => go({ team: place.team === r.team ? undefined : r.team })}
         >
@@ -45,16 +46,17 @@ export function PointsTable({ rows, place, go }: { rows: TableRow[]; place: Plac
   );
 }
 
-interface GameweeksProps {
+interface TableSettingsProps {
   from: number;
   to: number;
   /** The last gameweek there is something to show for. */
   end: number;
+  order: Order;
   go: Go;
 }
 
-/** From one gameweek to another, as a sentence. */
-export function Gameweeks({ from, to, end, go }: GameweeksProps) {
+/** Which games to count, from one gameweek to another, and what to sort by. */
+export function TableSettings({ from, to, end, order, go }: TableSettingsProps) {
   const pick = (value: number, label: string, onPick: (week: number) => void) => (
     <label>
       {label}{' '}
@@ -75,6 +77,13 @@ export function Gameweeks({ from, to, end, go }: GameweeksProps) {
       {!(to === end && from === Math.max(1, end - 4)) && (
         <button onClick={() => go({ from: Math.max(1, end - 4), to: end })}>Last 5 gameweeks</button>
       )}
+      <label>
+        Sort by{' '}
+        <select value={order} onChange={(e) => go({ order: ORDERS.find((o) => o === e.target.value) })}>
+          <option value="total">points</option>
+          <option value="average">points per game</option>
+        </select>
+      </label>
     </div>
   );
 }
