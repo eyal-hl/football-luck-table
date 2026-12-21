@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 import { pointsTable, reachedGameweek } from '../luck/table.ts';
 import { crestOf, groupsOf, teamCode, teamName } from '../site/data.ts';
-import { gameweeksName, plural } from '../site/format.ts';
+import { averageName, gameweeksName, plural } from '../site/format.ts';
 import { Body, Section } from './Body.tsx';
 import { Crest } from './Crest.tsx';
 import styles from './MiniView.module.css';
 import { Panel } from './Panel.tsx';
-import { Gameweeks, PointsTable } from './PointsTable.tsx';
+import { PointsTable, TableSettings } from './PointsTable.tsx';
 import type { ViewProps } from './SeasonPage.tsx';
 import { showTeam } from './showTeam.ts';
 import { Skyline } from './Skyline.tsx';
@@ -16,7 +16,7 @@ const TOP = 6;
 
 /** A table of only the games between the teams you pick. */
 export function MiniView({ place, go, season }: ViewProps) {
-  const { window } = place;
+  const { window, order } = place;
   const end = useMemo(() => reachedGameweek(season.matches), [season]);
   const league = useMemo(() => pointsTable(season.matches), [season]);
   const to = Math.min(place.to ?? end, end);
@@ -28,7 +28,7 @@ export function MiniView({ place, go, season }: ViewProps) {
     { name: `Top ${TOP} now`, teams: league.slice(0, TOP).map((r) => r.team) },
   ];
   const picked = (place.teams ?? groups[0].teams).filter((t) => known.has(t));
-  const rows = pointsTable(season.matches, { teams: picked, from, to, window });
+  const rows = pointsTable(season.matches, { teams: picked, from, to, window, order });
   if (!end) return <TooEarly />;
 
   const isSame = (teams: string[]) => teams.length === picked.length && teams.every((t) => picked.includes(t));
@@ -44,13 +44,13 @@ export function MiniView({ place, go, season }: ViewProps) {
         <Panel
           tone="blue"
           title={leaders.length > 1 ? 'Nobody stands out yet' : `${teamName(rows[0].team)} come out on top`}
-          picture={<Skyline rows={rows} onPick={(team) => showTeam(go, team)} />}
+          picture={<Skyline rows={rows} order={order} onPick={(team) => showTeam(go, team)} />}
         >
           <p>
             Counting only the {plural(games, 'game')} these {picked.length} teams played against each other
             {isWhole ? '' : ` ${gameweeksName(from, to)}`}.{' '}
             {leaders.length === 1 &&
-              `${teamName(rows[0].team)} won ${rows[0].won} of their ${rows[0].meetings.length} and have ${plural(rows[0].points, 'point')}.`}
+              `${teamName(rows[0].team)} won ${rows[0].won} of their ${rows[0].meetings.length} and have ${plural(rows[0].points, 'point')}${order === 'average' ? `, or ${averageName(rows[0].average)} a game` : ''}.`}
           </p>
         </Panel>
       ) : (
@@ -88,7 +88,7 @@ export function MiniView({ place, go, season }: ViewProps) {
             intro={
               <>
                 <p>Tap a team to see its games.</p>
-                <Gameweeks from={from} to={to} end={end} go={go} />
+                <TableSettings from={from} to={to} end={end} order={order} go={go} />
               </>
             }
           >

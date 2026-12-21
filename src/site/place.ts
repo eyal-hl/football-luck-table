@@ -1,5 +1,7 @@
 /** Where you are on the site, kept in the address so any view can be shared. */
 import { DEFAULT_WINDOW, WINDOWS } from '../luck/luck.ts';
+import { ORDERS } from '../luck/table.ts';
+import type { Order } from '../luck/table.ts';
 
 export const VIEWS = [
   { id: 'table', name: 'Luck table' },
@@ -30,6 +32,8 @@ export interface Place {
   to?: number;
   /** The teams in the mini league. Left out, the page picks; empty means all were taken out. */
   teams?: string[];
+  /** What those two tables are sorted by. */
+  order: Order;
 }
 
 /** What there is to choose from: league ids with their seasons, newest first. */
@@ -53,10 +57,11 @@ export function readPlace(search: string, catalogue: Catalogue): Place {
     from: gameweek('from'),
     to: gameweek('to'),
     teams: params.get('teams')?.split(',').filter(Boolean),
+    order: ORDERS.find((o) => o === params.get('sort')) ?? 'total',
   };
 }
 
-export function placeSearch({ league, season, view, team, window, last, from, to, teams }: Place): string {
+export function placeSearch({ league, season, view, team, window, last, from, to, teams, order }: Place): string {
   const params = new URLSearchParams({ league, season: String(season) });
   if (view !== 'table') params.set('view', view);
   if (team) params.set('team', team);
@@ -65,6 +70,7 @@ export function placeSearch({ league, season, view, team, window, last, from, to
   if (from) params.set('from', String(from));
   if (to) params.set('to', String(to));
   if (teams) params.set('teams', teams.join(','));
+  if (order !== 'total') params.set('sort', order);
   return `?${params}`;
 }
 

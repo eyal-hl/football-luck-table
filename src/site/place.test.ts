@@ -8,7 +8,7 @@ const catalogue = [
 
 describe('place', () => {
   it('starts at the newest season of the first league', () => {
-    expect(readPlace('', catalogue)).toEqual({ league: 'premier-league', season: 2026, view: 'table', team: undefined, window: 5, last: undefined });
+    expect(readPlace('', catalogue)).toEqual({ league: 'premier-league', season: 2026, view: 'table', team: undefined, window: 5, last: undefined, order: 'total' });
   });
   it('never lands on a season or league we have no data for', () => {
     expect(readPlace('?league=ligat-haal&season=2026', catalogue)).toMatchObject({ league: 'ligat-haal', season: 2025 });
@@ -18,7 +18,7 @@ describe('place', () => {
     expect(readPlace('?gwStart=3&form=7&last=99&view=scatter', catalogue)).toMatchObject({ view: 'table', window: 5, last: undefined });
   });
   it('reads back what it writes', () => {
-    const place = { league: 'ligat-haal', season: 2024, view: 'points' as const, team: 'ashdod', window: 10, last: 5, from: 3, to: 12, teams: ['ashdod', 'maccabi-haifa'] };
+    const place = { league: 'ligat-haal', season: 2024, view: 'points' as const, team: 'ashdod', window: 10, last: 5, from: 3, to: 12, teams: ['ashdod', 'maccabi-haifa'], order: 'average' as const };
     expect(readPlace(placeSearch(place), catalogue)).toEqual(place);
   });
   it('tells no teams picked from not having picked yet', () => {

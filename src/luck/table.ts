@@ -5,9 +5,13 @@ import type { Outcome } from './form.ts';
 import { DEFAULT_WINDOW, meet } from './luck.ts';
 import type { Meeting } from './luck.ts';
 
+/** What puts a team first: all its points, or its points per game when some have played more than others. */
+export const ORDERS = ['total', 'average'] as const;
+export type Order = (typeof ORDERS)[number];
+
 export interface TableRow {
   team: string;
-  /** Shared by teams that are level on points, goal difference and goals scored. */
+  /** Shared by teams that are level on points, goal difference and goals scored, all per game when ordered that way. */
   rank: number;
   won: number;
   drawn: number;
@@ -15,6 +19,8 @@ export interface TableRow {
   scored: number;
   conceded: number;
   points: number;
+  /** Points per game; 0 without games. */
+  average: number;
   /** The games counted, oldest first. */
   meetings: Meeting[];
 }
@@ -26,10 +32,14 @@ export interface TableOptions {
   /** Only games between these teams. Leave out for everyone. */
   teams?: string[];
   window?: number;
+  order?: Order;
 }
 
 /** Won on the pitch: points a league took away later are not in our data. */
-export function pointsTable(matches: Match[], { from = 1, to = Infinity, teams, window = DEFAULT_WINDOW }: TableOptions = {}): TableRow[] {
+export function pointsTable(
+  matches: Match[],
+  { from = 1, to = Infinity, teams, window = DEFAULT_WINDOW, order = 'total' }: TableOptions = {},
+): TableRow[] {
   const calendar = buildCalendar(matches);
   const counts = (team: string) => !teams || teams.includes(team);
   const rows = [...calendar.keys()].filter(counts).map((team) => {
@@ -39,6 +49,7 @@ export function pointsTable(matches: Match[], { from = 1, to = Infinity, teams, 
       .map((g) => meet(calendar, g, window));
     const times = (outcome: Outcome) => meetings.filter((m) => m.outcome === outcome).length;
     const goals = (side: 0 | 1) => meetings.reduce((sum, m) => sum + m.goals![side], 0);
+    const points = meetings.reduce((sum, m) => sum + m.points, 0);
     return {
       team,
       won: times('W'),
@@ -46,12 +57,21 @@ export function pointsTable(matches: Match[], { from = 1, to = Infinity, teams, 
       lost: times('L'),
       scored: goals(0),
       conceded: goals(1),
-      points: meetings.reduce((sum, m) => sum + m.points, 0),
+      points,
+      average: meetings.length ? points / meetings.length : 0,
       meetings,
     };
   });
-  const ahead = (a: (typeof rows)[number], b: (typeof rows)[number]) =>
-    b.points - a.points || b.scored - b.conceded - (a.scored - a.conceded) || b.scored - a.scored;
+  type Row = (typeof rows)[number];
+  // Rounded, so that the same average from different divisions counts as level.
+  const share = (value: number, { meetings }: Row) =>
+    order === 'total' ? value : Math.round((value / Math.max(1, meetings.length)) * 1e6);
+  const ahead = (a: Row, b: Row) =>
+    // A team without games has no average, so it goes below every team that has one.
+    (order === 'average' ? Number(b.meetings.length > 0) - Number(a.meetings.length > 0) : 0) ||
+    share(b.points, b) - share(a.points, a) ||
+    share(b.scored - b.conceded, b) - share(a.scored - a.conceded, a) ||
+    share(b.scored, b) - share(a.scored, a);
   rows.sort((a, b) => ahead(a, b) || a.team.localeCompare(b.team));
   return rows.map((row) => ({ ...row, rank: rows.findIndex((r) => ahead(r, row) === 0) + 1 }));
 }

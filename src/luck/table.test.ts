@@ -38,6 +38,23 @@ describe('pointsTable', () => {
     expect(short(pointsTable(matches, { teams: ['b', 'c'] }))).toEqual(['1 b 0-0-0 0:0 0', '1 c 0-0-0 0:0 0']);
   });
 
+  it('can go by points per game when teams played different numbers of games', () => {
+    // b and c have a game in hand. a: 7 from 4, c: 4 from 2.
+    const uneven = [...matches, m(4, 'a', 'd', [1, 0])];
+    expect(pointsTable(uneven)[0]).toMatchObject({ team: 'a', points: 7, average: 7 / 4 });
+    expect(pointsTable(uneven, { order: 'average' }).map((r) => [r.rank, r.team, r.average])).toEqual([
+      [1, 'c', 2],
+      [2, 'a', 1.75],
+      [3, 'b', 1.5],
+      [4, 'd', 0.5],
+    ]);
+  });
+
+  it('shares ranks between equal averages, and puts teams without games last', () => {
+    const games = [m(1, 'a', 'b', [1, 0]), m(2, 'b', 'a', [0, 1]), m(1, 'c', 'd', [1, 0]), m(3, 'e', 'f', null)];
+    expect(pointsTable(games, { order: 'average' }).map((r) => `${r.rank} ${r.team}`)).toEqual(['1 a', '1 c', '3 b', '3 d', '5 e', '5 f']);
+  });
+
   it('judges opponents by all their games, not only those in the table', () => {
     const [row] = pointsTable([...matches, m(4, 'a', 'b', [1, 0]), m(5, 'a', 'b', [1, 0]), m(6, 'a', 'b', [1, 0])], { teams: ['a', 'b'], from: 6 });
     expect(row.meetings[0].opponentForm?.games).toHaveLength(4);
