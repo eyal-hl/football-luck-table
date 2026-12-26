@@ -2,7 +2,7 @@
   "league": "bundesliga",
   "season": 2026,
   "source": "football-data",
-  "updated": "2026-12-20",
+  "updated": "2026-12-26",
   "matches": [
     {"round":1,"date":"2026-08-28","home":"bayern","away":"stuttgart","status":"played","score":[5,1]},
     {"round":1,"date":"2026-08-29","home":"dortmund","away":"hamburg","status":"played","score":[2,0]},
@@ -128,7 +128,7 @@
     {"round":14,"date":"2026-12-19","home":"leverkusen","away":"frankfurt","status":"played","score":[4,1]},
     {"round":14,"date":"2026-12-19","home":"mainz","away":"koln","status":"played","score":[2,2]},
     {"round":14,"date":"2026-12-20","home":"freiburg","away":"stuttgart","status":"played","score":[2,1]},
-    {"round":14,"date":"2026-12-20","home":"schalke","away":"gladbach","status":"scheduled","score":null},
+    {"round":14,"date":"2026-12-20","home":"schalke","away":"gladbach","status":"played","score":[2,1]},
     {"round":14,"date":"2026-12-20","home":"union-berlin","away":"hoffenheim","status":"played","score":[1,5]},
     {"round":15,"date":"2027-01-08","home":"dortmund","away":"mainz","status":"scheduled","score":null},
     {"round":15,"date":"2027-01-09","home":"frankfurt","away":"schalke","status":"scheduled","score":null},
