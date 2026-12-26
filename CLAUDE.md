@@ -22,6 +22,7 @@ Each layer only knows the ones above it.
 - Form goes by the date a game was really played, never by round.
 - Awarded matches count, cancelled ones never do.
 - Pushing to `main` publishes the site. Work on a branch and open a pull request.
+  Only the nightly results job (`.github/workflows/update.yml`) pushes to `main` directly, and only `data/matches/`.
 - Before committing: `npm run lint`, `npm test` and `npm run build`.
 
 ## Look

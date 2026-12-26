@@ -23,8 +23,13 @@ export async function download(url: string, { headers, gap = 1000, cache, encodi
   for (let attempt = 1; ; attempt++) {
     const wait = (lastCall.get(host) ?? 0) + gap - Date.now();
     if (wait > 0) await sleep(wait);
-    const response = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) }).catch((e: Error) => e);
     lastCall.set(host, Date.now());
+    if (response instanceof Error) {
+      if (attempt === 5) throw new Error(`${host} can't be reached (${response.message})`);
+      await sleep(15_000 * attempt);
+      continue;
+    }
     if (response.ok) {
       const text = new TextDecoder(encoding).decode(await response.arrayBuffer());
       if (cache) {

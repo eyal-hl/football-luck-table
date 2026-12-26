@@ -31,6 +31,13 @@ results that don't add up to the official table, and says what is wrong. Commit 
 The Premier League, La Liga, Serie A, Bundesliga and Ligue 1 need a free [football-data.org](https://www.football-data.org/)
 key for seasons from 2024-25 on. Put it in a file named `.env` as `API_KEY=...`.
 
+### Every night
+
+`.github/workflows/update.yml` runs the same update at 02:17 UTC, tries refused leagues again, publishes what passed the
+checks and starts the deploy. If a league is still refused, it opens a GitHub issue that says why, and closes it once a later
+night works. To run it now, use **Run workflow** on the Actions page. It reads the football-data.org key from the
+repository secret `API_KEY`.
+
 ## The data
 
 Everything the site shows comes from `data/`:

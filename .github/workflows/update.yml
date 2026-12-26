@@ -1,0 +1,118 @@
+name: Update results
+
+on:
+  schedule:
+    # 02:17 UTC, after the last evening games. Off the hour, when GitHub's queue is shorter.
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the new results
+  actions: write # start the deploy
+  issues: write # say when something needs a person
+
+concurrency:
+  group: update-results
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  ALERT: The nightly results update failed
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # A refused league keeps its old data, so the others are still published below.
+      - name: Update every league
+        id: update
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+        run: |
+          left=$(node -p "JSON.parse(fs.readFileSync('data/leagues.json')).map((l) => l.id).join(' ')")
+          for attempt in 1 2 3; do
+            refused=''
+            : > refused.log
+            for league in $left; do
+              if npm run --silent update -- --league "$league" > league.log 2>&1; then
+                cat league.log
+              else
+                cat league.log
+                cat league.log >> refused.log
+                refused="$refused $league"
+              fi
+            done
+            left=$refused
+            [ -z "$left" ] && break
+            if [ "$attempt" -lt 3 ]; then
+              echo "Refused:$left. Trying again in 10 minutes."
+              sleep 600
+            fi
+          done
+          mv refused.log "$RUNNER_TEMP/refused.log"
+          rm -f league.log
+          echo "refused=$left" >> "$GITHUB_OUTPUT"
+
+      - name: Publish new results
+        run: |
+          git add data/matches
+          if git diff --cached --quiet; then
+            echo 'No new results.'
+            exit 0
+          fi
+          npm test
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update results to $(date -u +'%-d %B %Y')"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by a workflow doesn't start other workflows, so start the deploy here.
+          gh workflow run deploy.yml --ref main
+
+      - name: Fail if a league was refused
+        if: steps.update.outputs.refused != ''
+        run: |
+          echo "Refused:${{ steps.update.outputs.refused }}"
+          exit 1
+
+      # One open issue at a time: assigned, so it reaches the owner by email, and closed by the next good night.
+      - name: Open an issue
+        if: failure()
+        run: |
+          if [ -n "$(gh issue list --state open --search "in:title \"$ALERT\"" --json number --jq '.[].number')" ]; then
+            echo 'The issue is already open.'
+            exit 0
+          fi
+          {
+            echo "Leagues that weren't updated keep their old results. [See the run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+            if [ -s "$RUNNER_TEMP/refused.log" ]; then
+              echo
+              echo '```'
+              cat "$RUNNER_TEMP/refused.log"
+              echo '```'
+            fi
+            echo
+            echo 'An unknown team means a promoted one: add it to `data/teams.json`. The job tries again every night and closes this issue once it works.'
+          } > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "$ALERT" --body-file "$RUNNER_TEMP/issue.md" --assignee "$GITHUB_REPOSITORY_OWNER"
+
+      - name: Close the issue
+        if: success()
+        run: |
+          for number in $(gh issue list --state open --search "in:title \"$ALERT\"" --json number --jq '.[].number'); do
+            gh issue close "$number" --comment 'The update works again.'
+          done
