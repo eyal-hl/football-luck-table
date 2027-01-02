@@ -2,7 +2,7 @@
   "league": "ligue-1",
   "season": 2026,
   "source": "football-data",
-  "updated": "2026-12-14",
+  "updated": "2027-01-02",
   "matches": [
     {"round":1,"date":"2026-08-21","home":"marseille","away":"strasbourg","status":"played","score":[4,0]},
     {"round":1,"date":"2026-08-22","home":"le-mans","away":"brest","status":"played","score":[2,2]},
@@ -183,7 +183,7 @@
     {"round":20,"date":"2027-02-13","home":"lyon","away":"lens","status":"scheduled","score":null},
     {"round":20,"date":"2027-02-13","home":"marseille","away":"angers","status":"scheduled","score":null},
     {"round":20,"date":"2027-02-13","home":"paris-fc","away":"troyes","status":"scheduled","score":null},
-    {"round":20,"date":"2027-02-13","home":"toulouse","away":"monaco","status":"scheduled","score":null},
+    {"round":20,"date":"2027-02-14","home":"toulouse","away":"monaco","status":"scheduled","score":null},
     {"round":21,"date":"2027-02-20","home":"angers","away":"paris-fc","status":"scheduled","score":null},
     {"round":21,"date":"2027-02-20","home":"le-havre","away":"lyon","status":"scheduled","score":null},
     {"round":21,"date":"2027-02-20","home":"lens","away":"troyes","status":"scheduled","score":null},

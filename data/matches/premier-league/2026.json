@@ -2,7 +2,7 @@
   "league": "premier-league",
   "season": 2026,
   "source": "football-data",
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "matches": [
     {"round":1,"date":"2026-08-21","home":"arsenal","away":"coventry","status":"played","score":[3,0]},
     {"round":1,"date":"2026-08-22","home":"brentford","away":"tottenham","status":"played","score":[3,0]},
@@ -184,7 +184,7 @@
     {"round":18,"date":"2026-12-30","home":"ipswich","away":"chelsea","status":"played","score":[0,4]},
     {"round":18,"date":"2026-12-30","home":"manchester-united","away":"sunderland","status":"played","score":[2,0]},
     {"round":18,"date":"2026-12-30","home":"newcastle","away":"nottingham-forest","status":"played","score":[2,2]},
-    {"round":19,"date":"2027-01-01","home":"leeds","away":"everton","status":"scheduled","score":null},
+    {"round":19,"date":"2027-01-01","home":"leeds","away":"everton","status":"played","score":[3,1]},
     {"round":19,"date":"2027-01-02","home":"arsenal","away":"ipswich","status":"scheduled","score":null},
     {"round":19,"date":"2027-01-02","home":"bournemouth","away":"aston-villa","status":"scheduled","score":null},
     {"round":19,"date":"2027-01-02","home":"brentford","away":"crystal-palace","status":"scheduled","score":null},
